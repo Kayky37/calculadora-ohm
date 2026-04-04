@@ -8,8 +8,8 @@ Projeto definitivo de uma calculadora de Leis de Ohm desenvolvido com HTML, CSS 
 - JavaScript
 
 ## 🛠️ Funcionalidades
-- Cálculo de Tensão, Corrente e Resistência.
+- Cálculo de Tensão, Corrente e Potência.
 - Interface responsiva.
 
 ## ✒️ Autor
-- **Kayky37** - [Seu Perfil no GitHub](https://github.com/Kayky37)
+- **Kayky37** - (https://github.com/Kayky37)
