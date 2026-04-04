@@ -1,16 +1,309 @@
-body { background-color: #5120a0; color: rgb(255, 255, 255); font-family: sans-serif; }
+/* ===== RESET & BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-input {
-    width: 200px;
-    padding: 5px;
-    margin: 5px 0;
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 20px;
+    color: #e0e0e0;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 40px;
+    width: 100%;
+    max-width: 550px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* ===== TÍTULO ===== */
+h1 {
+    text-align: center;
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+    color: #ffd700;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+h2 {
+    font-size: 1.1rem;
+    margin-top: 25px;
+    margin-bottom: 10px;
+    color: #aaa;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 5px;
+}
+
+/* ===== SELECTS ===== */
+.selects-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.select-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.select-group label {
+    font-size: 0.8rem;
+    color: #aaa;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: border-color 0.3s;
+}
+
+select:focus {
+    outline: none;
+    border-color: #ffd700;
+}
+
+select option {
+    background: #24243e;
+    color: #fff;
+}
+
+/* ===== INPUTS ===== */
+.inputs-area {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: all 0.3s ease;
+}
+
+.input-group.hidden {
+    display: none;
+}
+
+.input-group label {
+    font-size: 0.8rem;
+    color: #aaa;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
 input[type="number"] {
-    width: 162px;
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-size: 1rem;
+    transition: all 0.3s;
 }
-input[type=number]::-webkit-inner-spin-button, 
-input[type=number]::-webkit-outer-spin-button { 
+
+input[type="number"]:focus {
+    outline: none;
+    border-color: #ffd700;
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.1);
+}
+
+input[type="number"]::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+/* Remove setas do input number */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
     -webkit-appearance: none;
     margin: 0;
+}
+input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+/* ===== BOTÕES ===== */
+.buttons-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    flex: 1;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+.btn-calcular {
+    background: linear-gradient(135deg, #ffd700, #ffaa00);
+    color: #1a1a2e;
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+}
+
+.btn-calcular:hover {
+    box-shadow: 0 6px 25px rgba(255, 215, 0, 0.5);
+    transform: translateY(-2px);
+}
+
+.btn-apagar {
+    background: rgba(255, 77, 77, 0.2);
+    color: #ff6b6b;
+    border: 1px solid rgba(255, 77, 77, 0.3);
+}
+
+.btn-apagar:hover {
+    background: rgba(255, 77, 77, 0.35);
+}
+
+.btn-limpar {
+    background: rgba(255, 255, 255, 0.08);
+    color: #aaa;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.btn-limpar:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+}
+
+/* ===== RESULTADO ===== */
+.resultado-box {
+    background: rgba(0, 255, 136, 0.08);
+    border: 1px solid rgba(0, 255, 136, 0.2);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #00ff88;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.2);
+}
+
+.resultado-box:empty {
+    display: none;
+}
+
+.resultado-box.erro {
+    background: rgba(255, 77, 77, 0.08);
+    border-color: rgba(255, 77, 77, 0.3);
+    color: #ff6b6b;
+    font-size: 1rem;
+    text-shadow: none;
+}
+
+/* ===== HISTÓRICO ===== */
+.historico-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+.historico-box:empty::after {
+    content: "Nenhum cálculo realizado ainda.";
+    color: #555;
+    font-style: italic;
+    font-size: 0.85rem;
+}
+
+.historico-item {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    color: #ccc;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.historico-item .formula {
+    color: #aaa;
+    font-size: 0.75rem;
+}
+
+.historico-item .valor {
+    color: #ffd700;
+    font-weight: 600;
+}
+
+/* ===== SCROLLBAR ===== */
+.historico-box::-webkit-scrollbar {
+    width: 6px;
+}
+
+.historico-box::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.historico-box::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 3px;
+}
+
+/* ===== RESPONSIVO ===== */
+@media (max-width: 500px) {
+    .container {
+        padding: 25px 20px;
+    }
+
+    .selects-row {
+        flex-direction: column;
+    }
+
+    .buttons-row {
+        flex-direction: column;
+    }
+
+    h1 {
+        font-size: 1.4rem;
+    }
+    
+/* Adicione isso em qualquer lugar do CSS */
+.hidden {
+    display: none !important;
+}
 }
