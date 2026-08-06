@@ -1,5 +1,5 @@
 
-// COMENTARIO DA MAIN.
+// Início da Futura API
 
 // ============================================
 // CONSTANTES
